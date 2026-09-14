@@ -7,6 +7,7 @@ import LatestNewsSection from '../components/home/LatestNewsSection'
 import PartnersSection from '../components/home/PartnersSection'
 import CtaSection from '../components/home/CtaSection'
 import WhatsNewSection from '../components/home/WhatsNewSection'
+import AgrotesOfferSection from '../components/home/AgrotesOfferSection'
 
 export default function HomePage() {
   return (
@@ -33,6 +34,7 @@ export default function HomePage() {
         }}
       />
       <Hero />
+      <AgrotesOfferSection />
       <WhatsNewSection />
       <AboutSection />
       <ServicesSection />
