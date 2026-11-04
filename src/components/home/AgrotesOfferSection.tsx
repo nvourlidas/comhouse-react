@@ -2,8 +2,6 @@ import { Link } from 'react-router-dom'
 import { CheckCircle2, Clock, Phone, Tractor } from 'lucide-react'
 import { FadeUp } from '../ScrollReveal'
 
-import agrotesOffer from '../../assets/AGROTES-offer.png'
-
 const features = [
   'Πρόγραμμα έκδοσης τιμολογίων',
   'Module διαχείρισης Β’ Φάσης Ψηφιακής Διακίνησης',
@@ -29,33 +27,33 @@ export default function AgrotesOfferSection() {
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative">
 
-        {/* Header */}
-        <FadeUp className="mb-5 text-center max-w-xl mx-auto">
-          <div className="inline-flex items-center gap-1.5 bg-amber-400/15 border border-amber-400/30 text-amber-300 font-bold text-[10px] uppercase tracking-[0.2em] px-3 py-1 rounded-full mb-3">
-            <Tractor size={12} />
-            Ειδική Προσφορά για Αγρότες
-          </div>
-          <h2 className="text-xl sm:text-2xl font-extrabold text-white leading-tight mb-2">
-            Ετοιμαστείτε έγκαιρα για τις νέες υποχρεώσεις
-          </h2>
-          <p className="text-emerald-100/80 text-sm leading-relaxed">
-            Με τη B2B Ηλεκτρονική Τιμολόγηση σε ισχύ από <span className="text-white font-semibold">1/10/2026</span> και
-            τη Β&rsquo; Φάση της Ψηφιακής Διακίνησης από <span className="text-white font-semibold">12/10/2026</span>,
-            σας προτείνουμε μια ολοκληρωμένη λύση ώστε να είστε έτοιμοι και σύννομοι εγκαίρως.
-          </p>
-        </FadeUp>
-
         {/* Offer card */}
         <FadeUp delay={0.1}>
           <div className="rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-white/5 backdrop-blur-sm">
-            {/* Banner image */}
-            <div className="bg-slate-950">
+            {/* Photo banner with text overlay — replaces the old all-in-one graphic */}
+            <div className="relative aspect-[16/9] sm:aspect-[21/9] bg-slate-950">
               <img
-                src={agrotesOffer}
-                alt="Ειδική προσφορά για αγρότες: πρόγραμμα τιμολόγησης, module Β' Φάσης Ψηφιακής Διακίνησης και δωρεάν πακέτο Παρόχου Ηλεκτρονικής Τιμολόγησης για το 2026, με 89€ + ΦΠΑ αντί για 250€"
-                className="w-full h-auto"
+                src="/tractor-banner-21x9.png"
+                alt=""
+                className="absolute inset-0 w-full h-full object-cover"
                 loading="lazy"
               />
+              {/* gradient so text stays legible and the photo blends into the card below */}
+              <div className="absolute inset-0 bg-linear-to-t from-emerald-950 via-emerald-950/60 to-emerald-950/10" />
+
+              <div className="absolute inset-0 flex flex-col justify-end p-4 sm:p-6 max-w-lg">
+                <div className="inline-flex w-fit items-center gap-1.5 bg-amber-400/15 border border-amber-400/30 text-amber-300 font-bold text-[10px] uppercase tracking-[0.2em] px-3 py-1 rounded-full mb-3">
+                  <Tractor size={12} />
+                  Ειδική Προσφορά για Αγρότες
+                </div>
+                <h2 className="text-xl sm:text-2xl font-extrabold text-white leading-tight mb-2">
+                  Ετοιμαστείτε έγκαιρα για τις νέες υποχρεώσεις
+                </h2>
+                <p className="text-emerald-100/90 text-sm leading-relaxed">
+                  B2B Ηλεκτρονική Τιμολόγηση από <span className="text-white font-semibold">1/10/2026</span> &middot;
+                  Β&rsquo; Φάση Ψηφιακής Διακίνησης από <span className="text-white font-semibold">12/10/2026</span>
+                </p>
+              </div>
             </div>
 
             {/* Content */}
@@ -77,12 +75,17 @@ export default function AgrotesOfferSection() {
               </div>
 
               <div className="flex flex-col items-center lg:items-end gap-2 shrink-0">
-                <div className="text-center lg:text-right">
-                  <div className="flex items-baseline gap-2 justify-center lg:justify-end">
-                    <span className="text-slate-400 line-through text-sm">250€</span>
-                    <span className="text-2xl font-extrabold text-white">89€</span>
+                <div className="flex items-center gap-2.5 bg-amber-400/10 border border-amber-400/30 rounded-xl px-4 py-2">
+                  <div className="text-center lg:text-right">
+                    <div className="flex items-baseline gap-2 justify-center lg:justify-end">
+                      <span className="text-slate-400 line-through text-base">250€</span>
+                      <span className="text-4xl font-extrabold text-amber-300 drop-shadow-[0_0_12px_rgba(251,191,36,0.35)]">89€</span>
+                    </div>
+                    <span className="text-emerald-200/70 text-[11px]">+ ΦΠΑ</span>
                   </div>
-                  <span className="text-emerald-200/70 text-[11px]">+ ΦΠΑ</span>
+                  <span className="bg-amber-400 text-emerald-950 text-[10px] font-extrabold uppercase tracking-wide px-2 py-1 rounded-md whitespace-nowrap">
+                    -64%
+                  </span>
                 </div>
                 <Link
                   to="/contact"

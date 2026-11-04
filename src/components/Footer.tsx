@@ -41,7 +41,7 @@ export default function Footer() {
           {/* Socials */}
           <div className="flex gap-2">
             <a
-              href="https://www.instagram.com"
+              href="https://www.instagram.com/comhouse.gr/"
               target="_blank"
               rel="noreferrer"
               className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-cyan-600 flex items-center justify-center transition-colors"
